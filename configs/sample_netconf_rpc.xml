@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Sample NETCONF RPC Examples
+    Use with netopeer2-cli or any NETCONF client
+    
+    Usage:
+    1. Connect to Netopeer2 server:
+       netopeer2-cli -h localhost -p 830 -u root
+    
+    2. Send RPC:
+       user-rpc configs/sample_netconf_rpc.xml
+       
+    3. Or paste XML directly in netopeer2-cli session
+-->
+
+<!-- Example 1: Get Running Configuration -->
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="1">
+  <get-config>
+    <source>
+      <running/>
+    </source>
+  </get-config>
+</rpc>
+
+<!-- Example 2: Get System Information -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="2">
+  <get>
+    <filter type="subtree">
+      <system xmlns="urn:ietf:params:xml:ns:yang:ietf-system">
+        <hostname/>
+        <contact/>
+        <location/>
+      </system>
+    </filter>
+  </get>
+</rpc>
+-->
+
+<!-- Example 3: Get Interface Information -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="3">
+  <get>
+    <filter type="subtree">
+      <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+        <interface>
+          <name/>
+          <type/>
+          <enabled/>
+          <oper-status/>
+        </interface>
+      </interfaces>
+    </filter>
+  </get>
+</rpc>
+-->
+
+<!-- Example 4: Edit Configuration (Set Hostname) -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="4">
+  <edit-config>
+    <target>
+      <running/>
+    </target>
+    <config>
+      <system xmlns="urn:ietf:params:xml:ns:yang:ietf-system">
+        <hostname>open5gs-core</hostname>
+      </system>
+    </config>
+  </edit-config>
+</rpc>
+-->
+
+<!-- Example 5: Commit Configuration -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="5">
+  <commit/>
+</rpc>
+-->
+
+<!-- Example 6: Get Capabilities -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="6">
+  <get>
+    <filter type="subtree">
+      <netconf-state xmlns="urn:ietf:params:xml:ns:yang:ietf-netconf-monitoring">
+        <capabilities/>
+      </netconf-state>
+    </filter>
+  </get>
+</rpc>
+-->
+
+<!-- Example 7: Lock Configuration -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="7">
+  <lock>
+    <target>
+      <running/>
+    </target>
+  </lock>
+</rpc>
+-->
+
+<!-- Example 8: Unlock Configuration -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="8">
+  <unlock>
+    <target>
+      <running/>
+    </target>
+  </unlock>
+</rpc>
+-->
+
+<!-- Example 9: Validate Configuration -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="9">
+  <validate>
+    <source>
+      <running/>
+    </source>
+  </validate>
+</rpc>
+-->
+
+<!-- Example 10: Close Session -->
+<!--
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="10">
+  <close-session/>
+</rpc>
+-->
+

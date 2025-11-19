@@ -1,0 +1,78 @@
+graph TB
+    subgraph "Ubuntu 22.04 VM"
+        subgraph "5G Core Network Functions"
+            AMF[AMF<br/>Access & Mobility<br/>Port: 38412]
+            SMF[SMF<br/>Session Management<br/>Port: 8080]
+            UPF[UPF<br/>User Plane<br/>Port: 2152]
+            UDM[UDM<br/>Unified Data Management]
+            AUSF[AUSF<br/>Authentication Server]
+            PCF[PCF<br/>Policy Control]
+        end
+        
+        subgraph "Data Layer"
+            MongoDB[(MongoDB<br/>Database<br/>Port: 27017)]
+        end
+        
+        subgraph "Management Interfaces"
+            WebUI[WebUI<br/>Subscriber Management<br/>Port: 3000]
+            NETCONF[Netopeer2<br/>NETCONF Server<br/>Port: 830]
+            SNMP[SNMP Agent<br/>Monitoring<br/>Port: 161]
+        end
+        
+        subgraph "Configuration & Models"
+            YANG[YANG Models<br/>Data Modeling]
+            CONFIG[Configuration Files<br/>/etc/open5gs/]
+        end
+    end
+    
+    subgraph "External"
+        UE[User Equipment<br/>5G Device]
+        ADMIN[Network Administrator]
+        MONITOR[Monitoring Tools]
+    end
+    
+    %% Core Network Connections
+    UE -->|N1/N2| AMF
+    AMF -->|N11| SMF
+    AMF -->|N12| AUSF
+    AMF -->|N13| UDM
+    SMF -->|N4| UPF
+    SMF -->|N7| PCF
+    SMF -->|N10| UDM
+    
+    %% Database Connections
+    AMF -->|Subscriber Data| MongoDB
+    SMF -->|Session Data| MongoDB
+    UDM -->|Subscriber Profiles| MongoDB
+    AUSF -->|Auth Data| MongoDB
+    
+    %% Management Connections
+    ADMIN -->|HTTP| WebUI
+    WebUI -->|CRUD Operations| MongoDB
+    ADMIN -->|NETCONF/SSH| NETCONF
+    NETCONF -->|YANG Models| YANG
+    NETCONF -->|Configuration| CONFIG
+    CONFIG -->|Config Files| AMF
+    CONFIG -->|Config Files| SMF
+    CONFIG -->|Config Files| UPF
+    
+    %% Monitoring Connections
+    MONITOR -->|SNMP Queries| SNMP
+    SNMP -->|Metrics| AMF
+    SNMP -->|Metrics| SMF
+    SNMP -->|Metrics| UPF
+    SNMP -->|System Info| MongoDB
+    
+    %% Styling
+    classDef coreFunction fill:#4A90E2,stroke:#2E5C8A,stroke-width:2px,color:#fff
+    classDef database fill:#13CE66,stroke:#0F9D58,stroke-width:2px,color:#fff
+    classDef management fill:#F5A623,stroke:#D68910,stroke-width:2px,color:#fff
+    classDef config fill:#9013FE,stroke:#6A1B9A,stroke-width:2px,color:#fff
+    classDef external fill:#BDC3C7,stroke:#7F8C8D,stroke-width:2px,color:#000
+    
+    class AMF,SMF,UPF,UDM,AUSF,PCF coreFunction
+    class MongoDB database
+    class WebUI,NETCONF,SNMP management
+    class YANG,CONFIG config
+    class UE,ADMIN,MONITOR external
+

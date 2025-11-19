@@ -1,0 +1,226 @@
+module demo {
+  yang-version 1.1;
+  namespace "urn:example:demo";
+  prefix demo;
+
+  organization
+    "5G Core Management Prototype";
+
+  contact
+    "admin@open5gs.local";
+
+  description
+    "This is a demo YANG model for 5G Core Management.
+     It demonstrates basic YANG modeling concepts and can be
+     extended for 5G Core network configuration.";
+
+  revision 2025-01-01 {
+    description
+      "Initial version for 5G Core Management Prototype";
+  }
+
+  container system {
+    description
+      "System configuration and state";
+
+    leaf hostname {
+      type string;
+      description
+        "System hostname";
+    }
+
+    leaf location {
+      type string;
+      description
+        "Physical location of the system";
+    }
+
+    leaf contact {
+      type string;
+      description
+        "Contact information for the system administrator";
+    }
+  }
+
+  container network {
+    description
+      "Network configuration";
+
+    list interface {
+      key "name";
+      description
+        "Network interface configuration";
+
+      leaf name {
+        type string;
+        description
+          "Interface name (e.g., eth0, ens33)";
+      }
+
+      leaf enabled {
+        type boolean;
+        default true;
+        description
+          "Enable or disable the interface";
+      }
+
+      leaf description {
+        type string;
+        description
+          "Interface description";
+      }
+    }
+  }
+
+  container open5gs {
+    description
+      "Open5GS 5G Core configuration";
+
+    container amf {
+      description
+        "AMF (Access and Mobility Management Function) configuration";
+
+      leaf enabled {
+        type boolean;
+        default true;
+        description
+          "Enable AMF service";
+      }
+
+      leaf port {
+        type uint16;
+        default 38412;
+        description
+          "AMF NGAP port";
+      }
+    }
+
+    container smf {
+      description
+        "SMF (Session Management Function) configuration";
+
+      leaf enabled {
+        type boolean;
+        default true;
+        description
+          "Enable SMF service";
+      }
+
+      leaf port {
+        type uint16;
+        default 8080;
+        description
+          "SMF HTTP port";
+      }
+    }
+
+    container upf {
+      description
+        "UPF (User Plane Function) configuration";
+
+      leaf enabled {
+        type boolean;
+        default true;
+        description
+          "Enable UPF service";
+      }
+
+      leaf port {
+        type uint16;
+        default 2152;
+        description
+          "UPF GTP-U port";
+      }
+    }
+  }
+
+  container monitoring {
+    description
+      "Monitoring configuration";
+
+    leaf snmp-enabled {
+      type boolean;
+      default true;
+      description
+        "Enable SNMP monitoring";
+    }
+
+    leaf netconf-enabled {
+      type boolean;
+      default true;
+      description
+        "Enable NETCONF access";
+    }
+  }
+
+  rpc restart-service {
+    description
+      "Restart a system service";
+
+    input {
+      leaf service-name {
+        type string;
+        mandatory true;
+        description
+          "Name of the service to restart (e.g., open5gs-amfd)";
+      }
+    }
+
+    output {
+      leaf status {
+        type string;
+        description
+          "Status of the restart operation";
+      }
+    }
+  }
+
+  rpc get-system-info {
+    description
+      "Get system information";
+
+    output {
+      leaf hostname {
+        type string;
+        description
+          "System hostname";
+      }
+
+      leaf uptime {
+        type string;
+        description
+          "System uptime";
+      }
+
+      leaf memory-usage {
+        type string;
+        description
+          "Memory usage percentage";
+      }
+    }
+  }
+
+  notification service-status-changed {
+    description
+      "Notification when a service status changes";
+
+    leaf service-name {
+      type string;
+      description
+        "Name of the service";
+    }
+
+    leaf status {
+      type string;
+      description
+        "New status of the service (running, stopped, failed)";
+    }
+
+    leaf timestamp {
+      type string;
+      description
+        "Timestamp of the status change";
+    }
+  }
+}
+
